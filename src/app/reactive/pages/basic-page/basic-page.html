@@ -1,0 +1,95 @@
+<h2 class="text-2xl font-bold">Reactivos: Básicos</h2>
+<div class="divider"></div>
+<div class="flex flex-col">
+  <form autocomplete="off" [formGroup]="myForm" (ngSubmit)="onSave()">
+    <!-- Campo de producto -->
+    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
+      <label class="sm:col-span-3 sm:py-2 text-sm font-medium">Producto</label>
+      <div class="sm:col-span-9">
+        <input
+          type="text"
+          class="input w-full"
+          placeholder="Nombre del producto"
+          formControlName="name"
+        />
+        @if (formUtils.isValidField(myForm, 'name')) {
+          @for (error of formUtils.getFieldError( myForm, 'name'); track error.typeError) {
+            <span class="block mt-1 text-xs text-red-500">
+              {{ error.messageError }}
+            </span>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Campo de producto -->
+    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
+      <label class="sm:col-span-3 sm:py-2 text-sm font-medium">Precio</label>
+      <div class="sm:col-span-9">
+        <input
+          type="number"
+          class="input w-full"
+          placeholder="Precio del producto"
+          formControlName="price"
+        />
+
+        @if (formUtils.isValidField(myForm, 'price')) {
+          @for (error of formUtils.getFieldError(myForm, 'price'); track error.typeError) {
+            <span class="block mt-1 text-xs text-red-500">
+              {{ error.messageError }}
+            </span>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- Campo de existencias -->
+    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
+      <label class="sm:col-span-3 sm:py-2 text-sm font-medium">Existencias</label>
+      <div class="sm:col-span-9">
+        <input
+          type="number"
+          class="input w-full"
+          placeholder="Existencias del producto"
+          formControlName="inStock"
+        />
+        @if (formUtils.isValidField(myForm, 'inStock')) {
+          @for (error of formUtils.getFieldError(myForm, 'inStock'); track error.typeError) {
+            <span class="block mt-1 text-xs text-red-500">
+              {{ error.messageError }}
+            </span>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="flex justify-end">
+      <button type="submit" (click)="onSave()" class="btn btn-primary">Guardar</button>
+    </div>
+  </form>
+</div>
+
+<div class="mt-6 flex flex-col gap-2">
+  <div>
+    <span>Valid</span>
+    <pre>{{ myForm.valid | json }}</pre>
+
+    <span>Pristine</span>
+    <pre>{{ myForm.pristine | json }}</pre>
+
+    <span>Touched</span>
+    <pre>{{ myForm.touched | json }}</pre>
+
+    <span>Value</span>
+    <pre>{{ myForm.value | json }}</pre>
+
+    <span>Errors: </span>
+    <pre>{{ myForm.controls['price'].errors | json }}</pre>
+
+    <span>Precio</span>
+    <pre>{{ myForm.controls['price'].value | json }}</pre>
+
+    <span>Producto</span>
+    <pre>{{ myForm.controls['name'].value | json }}</pre>
+  </div>
+</div>

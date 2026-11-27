@@ -1,0 +1,107 @@
+<h2 class="text-2xl font-bold">Reactivos: <small class="font-normal text-base-content/70"> Dinámicos </small></h2>
+<div class="divider"></div>
+
+<form autocomplete="off" [formGroup]="myForm" >
+
+    <!-- Nombre -->
+    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
+        <label class="sm:col-span-3 sm:py-2 text-sm font-medium">Nombre</label>
+        <div class="sm:col-span-9">
+            <input class="input w-full"
+                    placeholder="Nombre de la persona"
+                    formControlName="name"
+                    >
+            @if (formUtils.isValidField(myForm, 'name')) {
+                @for (e of formUtils.getFieldError(myForm, 'name'); track e.typeError) {
+                    <span class="block mt-1 text-xs text-red-500">
+                            {{ e.messageError }}
+                    </span>
+                }
+
+            }
+        </div>
+    </div>
+
+    <!-- Agregar Favorito -->
+    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
+        <label class="sm:col-span-3 sm:py-2 text-sm font-medium">Agregar</label>
+        <div class="sm:col-span-9">
+
+            <div class="flex items-center gap-2">
+                <input class="input flex-1"
+                        placeholder="Agregar favorito"
+                        [formControl]="newFavoriteGame"
+                        (keydown.enter)="addToFavorites()"
+                        (keydown.enter)="$event.preventDefault()"
+                        >
+
+
+                <button class="btn btn-outline btn-primary"
+                    (click)="addToFavorites()"
+                        type="button">
+                    Agregar favorito
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Lista de Juegos Favoritos -->
+    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start" formArrayName="favoriteGames">
+        <label class="sm:col-span-3 sm:py-2 text-sm font-medium">Favoritos</label>
+        <div class="sm:col-span-9">
+            @for (game of getFavoriteGames().controls; track game  ; let i = $index) {
+                
+                <div class="mb-1">
+    
+                    <div class="flex items-center gap-2">
+                        <input class="input flex-1"
+                        [formControlName]="i"
+                        >
+    
+                        <button class="btn btn-outline btn-error"
+                        (click)="deleteItem(i)"
+                                type="button">
+                            Eliminar
+                      </button>
+                    </div>
+                    @if (formUtils.isValidFieldInArrary(getFavoriteGames(), i)) {
+                        @for (e of formUtils.getItemsErrors(getFavoriteGames(), i); track e.typeError) {
+
+                            <span class="block mt-1 text-xs text-red-500">
+                            {{  e.messageError }}
+                            </span>
+                        }
+                    }
+                    
+    
+                </div>
+            }
+
+        </div>
+    </div>
+
+
+
+    <div class="flex justify-end">
+        <button type="submit"
+                class="btn btn-primary"
+                [disabled]="myForm.invalid"
+                >
+            Guardar
+        </button>
+    </div>
+
+
+</form>
+
+
+
+<span>Valid</span>
+<pre>{{  myForm.valid| json }}</pre>
+<br>
+
+<span>Value</span>
+<pre>{{ myForm.value| json }}</pre>
+<br>
+
