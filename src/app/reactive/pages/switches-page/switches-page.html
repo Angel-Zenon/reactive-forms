@@ -2,7 +2,7 @@
 <div class="divider"></div>
 
 
-<form autocomplete="off">
+<form autocomplete="off" [formGroup]="myForm" (ngSubmit)="onSubmit()" >
 
     <!-- Radio -->
     <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
@@ -13,7 +13,8 @@
                 <input class="radio radio-primary radio-sm"
                        type="radio"
                        value="M"
-                       id="radioMasculino">
+                       id="radioMasculino"
+                       formControlName="gender">
                 <label class="text-sm cursor-pointer" for="radioMasculino">
                   Masculino
                 </label>
@@ -23,7 +24,8 @@
                 <input class="radio radio-primary radio-sm"
                        type="radio"
                        value="F"
-                       id="radioFemenino">
+                       id="radioFemenino"
+                       formControlName="gender">
                 <label class="text-sm cursor-pointer" for="radioFemenino">
                   Femenino
                 </label>
@@ -40,7 +42,9 @@
             <div class="flex items-center gap-2 mt-2">
                 <input class="toggle toggle-primary"
                        type="checkbox"
-                       id="flexSwitchCheckChecked">
+                       id="flexSwitchCheckChecked"
+                       formControlName="wantNotifications"
+                       >
                 <label class="text-sm cursor-pointer" for="flexSwitchCheckChecked">Quiero recibir notificaciones</label>
             </div>
 
@@ -51,17 +55,24 @@
     <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
         <label class="sm:col-span-3 sm:py-2 text-sm font-medium"></label>
         <div class="sm:col-span-9">
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2"
+                [class.text-red-500]="formUtils.isValidField(myForm, 'termAndConditions')"
+            >
                 <input class="checkbox checkbox-primary checkbox-sm"
                        type="checkbox"
-                       id="flexCheckDefault">
+                       id="flexCheckDefault"
+                       formControlName="termAndConditions"
+                       >
                 <label class="text-sm cursor-pointer" for="flexCheckDefault">
                   Términos y condiciones de uso
                 </label>
               </div>
-              <span class="block mt-1 text-xs text-red-500">
-                 Debe de aceptar las condiciones de uso
-              </span>
+              @if (formUtils.isValidField(myForm, 'termAndConditions')) {
+                <span class="block mt-1 text-xs text-red-500">
+                    Debe de aceptar las condiciones de uso
+                </span>
+              }
+              
 
         </div>
     </div>
@@ -79,102 +90,12 @@
 
 
 <h5 class="mt-4 font-semibold">Valor del formulario</h5>
-<pre>{{ 'object' | json }}</pre>
+<pre>{{ myForm.value | json }}</pre>
 <br>
 
 <h5 class="font-semibold">Persona</h5>
-<pre>{{ 'object' | json }}</pre>
+<pre>{{ myForm.controls['gender'].value| json }}</pre>
 <br>
 
 <h5 class="font-semibold">Valid</h5>
-<pre>{{ 'object' | json }}</pre>
-<h2 class="text-2xl font-bold">Reactivos: Switches</h2>
-<div class="divider"></div>
-
-
-<form autocomplete="off">
-
-    <!-- Radio -->
-    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
-        <label class="sm:col-span-3 sm:py-2 text-sm font-medium">Género</label>
-        <div class="sm:col-span-9">
-
-            <div class="flex items-center gap-2 mb-2">
-                <input class="radio radio-primary radio-sm"
-                       type="radio"
-                       value="M"
-                       id="radioMasculino">
-                <label class="text-sm cursor-pointer" for="radioMasculino">
-                  Masculino
-                </label>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <input class="radio radio-primary radio-sm"
-                       type="radio"
-                       value="F"
-                       id="radioFemenino">
-                <label class="text-sm cursor-pointer" for="radioFemenino">
-                  Femenino
-                </label>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Switches -->
-    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
-        <label class="sm:col-span-3 sm:py-2 text-sm font-medium">Notificaciones</label>
-        <div class="sm:col-span-9">
-
-            <div class="flex items-center gap-2 mt-2">
-                <input class="toggle toggle-primary"
-                       type="checkbox"
-                       id="flexSwitchCheckChecked">
-                <label class="text-sm cursor-pointer" for="flexSwitchCheckChecked">Quiero recibir notificaciones</label>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- Switches -->
-    <div class="mb-3 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 items-start">
-        <label class="sm:col-span-3 sm:py-2 text-sm font-medium"></label>
-        <div class="sm:col-span-9">
-            <div class="flex items-center gap-2">
-                <input class="checkbox checkbox-primary checkbox-sm"
-                       type="checkbox"
-                       id="flexCheckDefault">
-                <label class="text-sm cursor-pointer" for="flexCheckDefault">
-                  Términos y condiciones de uso
-                </label>
-              </div>
-              <span class="block mt-1 text-xs text-red-500">
-                 Debe de aceptar las condiciones de uso
-              </span>
-
-        </div>
-    </div>
-
-
-    <!-- Boton submit -->
-    <div class="flex justify-end">
-        <button class="btn btn-primary"
-                type="submit">
-            Guardar
-        </button>
-    </div>
-
-</form>
-
-
-<h5 class="mt-4 font-semibold">Valor del formulario</h5>
-<pre>{{ 'object' | json }}</pre>
-<br>
-
-<h5 class="font-semibold">Persona</h5>
-<pre>{{ 'object' | json }}</pre>
-<br>
-
-<h5 class="font-semibold">Valid</h5>
-<pre>{{ 'object' | json }}</pre>
+<pre>{{ myForm.valid| json }}</pre>

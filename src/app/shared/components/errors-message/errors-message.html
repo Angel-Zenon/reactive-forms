@@ -1,0 +1,7 @@
+@if (formUtils.isValidField(form(), field())) {
+  @for (error of formUtils.getFieldError(form(), field()); track error.typeError) {
+    <span class="block mt-1 text-xs text-red-500">
+      {{ error.messageError }}
+    </span>
+  }
+}

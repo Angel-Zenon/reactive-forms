@@ -2,6 +2,7 @@ import { JsonPipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormBuilder, FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormUtils } from '../../../utils/form-utils';
+import { ErrorsMessage } from '../../../shared/components/errors-message/errors-message';
 
 export interface ErrorMessage {
   typeError: string,
@@ -10,7 +11,7 @@ export interface ErrorMessage {
 
 @Component({
   selector: 'app-basic-page',
-  imports: [JsonPipe, ReactiveFormsModule],
+  imports: [JsonPipe, ReactiveFormsModule, ErrorsMessage],
   templateUrl: './basic-page.html',
 })
 export class BasicPage {

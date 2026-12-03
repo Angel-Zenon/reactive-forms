@@ -12,13 +12,8 @@
           placeholder="Nombre del producto"
           formControlName="name"
         />
-        @if (formUtils.isValidField(myForm, 'name')) {
-          @for (error of formUtils.getFieldError( myForm, 'name'); track error.typeError) {
-            <span class="block mt-1 text-xs text-red-500">
-              {{ error.messageError }}
-            </span>
-          }
-        }
+        <errors-message [field]="'name'" [form]="myForm" />
+
       </div>
     </div>
 
@@ -33,13 +28,8 @@
           formControlName="price"
         />
 
-        @if (formUtils.isValidField(myForm, 'price')) {
-          @for (error of formUtils.getFieldError(myForm, 'price'); track error.typeError) {
-            <span class="block mt-1 text-xs text-red-500">
-              {{ error.messageError }}
-            </span>
-          }
-        }
+        <errors-message [field]="'price'" [form]="myForm" />
+
       </div>
     </div>
 
@@ -53,13 +43,7 @@
           placeholder="Existencias del producto"
           formControlName="inStock"
         />
-        @if (formUtils.isValidField(myForm, 'inStock')) {
-          @for (error of formUtils.getFieldError(myForm, 'inStock'); track error.typeError) {
-            <span class="block mt-1 text-xs text-red-500">
-              {{ error.messageError }}
-            </span>
-          }
-        }
+        <errors-message [field]="'inStock'" [form]="myForm" />
       </div>
     </div>
 

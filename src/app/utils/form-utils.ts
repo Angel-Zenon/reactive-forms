@@ -1,5 +1,6 @@
-import { FormArray, FormGroup, ValidationErrors } from "@angular/forms";
+import { AbstractControl, FormArray, FormGroup, ValidationErrors } from "@angular/forms";
 import { ErrorMessage } from "../reactive/pages/basic-page/basic-page";
+import { ValidatorPatterns } from "./validator-patterns";
 
 
 export class FormUtils {
@@ -13,29 +14,29 @@ export class FormUtils {
 
     private static mapErrors( errors : ValidationErrors ) : ErrorMessage[] {
         const errorKeys : ErrorMessage[] = [];
+
+        let messageE = 'Error desconocido';
         for( const key of Object.keys(errors) ) {
             switch (key) {
-                case 'required' : errorKeys.push({
-                    typeError : key,
-                    messageError : 'ES NECESARIO ESTE CAMPO'
-                    });
+                case 'required' : messageE ='ES NECESARIO ESTE CAMPO'
                     break;
-
-                case 'minlength' : errorKeys.push({
-                    typeError : key,
-                    messageError : `Minimo ${errors[key]['requiredLength']}`
-                    });
+                case 'email': messageE = 'Correo Invalido'
                     break;
-                case 'pattern' : errorKeys.push({
-                    typeError : key,
-                    messageError : 'No se admiten espacios en este campo'
-                    });
+                case 'minlength' : messageE = `Minimo ${errors[key]['requiredLength']}`
                     break;
-                case 'min':  errorKeys.push({
-                    typeError : key,
-                    messageError : `El valor debe ser mayor a ${ errors[key]['min'] } `
-                    });
+                case 'pattern' :
+                    if (errors['pattern'].requiredPattern === ValidatorPatterns.lastnamePattern ) messageE = 'Debes especificar apellido paterno y materno';
+                    else if(errors['pattern'].requiredPattern === ValidatorPatterns.emailPattern) messageE = 'No coincide con un correo electronco valido'
+                    break;
+                case 'min':  messageE = `El valor debe ser mayor a ${ errors[key]['min'] } `
+                    break;
+                default : messageE = 'Error desconocido';messageE = 'Error desconocido'
+                    break;
             }
+            errorKeys.push({
+                    typeError : key,
+                    messageError : messageE
+                    });
         }
         return errorKeys;
     }
@@ -54,6 +55,15 @@ export class FormUtils {
         return (
             formArray.controls[index].errors && formArray.controls[index].touched // si tiene errores y ha sido tocado
         )
+    }
+
+    static isFieldOneEqualFieldTwo(field1: string, field2: string ) {
+        return ( formGroup : AbstractControl) => {
+        const field1Value = formGroup.get(field1)?.value;
+        const field2Value = formGroup.get(field2)?.value;
+
+        return field1Value === field2Value ? null : { passwordsNotEqual : true };
+        }
     }
 
 }
