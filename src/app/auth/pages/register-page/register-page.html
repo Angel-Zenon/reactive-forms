@@ -80,11 +80,8 @@
             placeholder="Password de su cuenta"
             formControlName="password"
           />
-            @if (formUtils.isValidField(myForm, 'password')) {
-                <span class="block mt-1 text-sm text-red-600">
-                  La contraseña debe de ser mayor de 6 caracteres.
-                </span>
-            }
+            <errors-message [form]="myForm"  />
+
         </div>
       </div>
 
@@ -98,11 +95,9 @@
             placeholder="Confirmar la contraseña"
             formControlName="confirmPassword"
           />    
-            @if (formUtils.isValidField(myForm, 'confirmPassword')) {
-                <span class="block mt-1 text-sm text-red-600">
-                  Las contraseñas deben de ser iguales
-                </span>
-            }
+            <errors-message [form]="myForm"  />
+
+            
         </div>
       </div>
 
@@ -122,6 +117,7 @@
     <h2 class="text-xl font-semibold">Form Status: {{ myForm.status }} </h2>
     <h2 class="text-xl font-semibold">Form Pending: {{ myForm.pending}} </h2>
     <h2 class="text-xl font-semibold">Form errors</h2>
+    {{ formUtils.getFormError(myForm) }}
     <pre class="bg-gray-100 p-3 rounded text-sm overflow-x-auto">{{ myForm.errors| json }}</pre>
 
     <h5 class="text-base font-semibold mt-4">Nombre</h5>

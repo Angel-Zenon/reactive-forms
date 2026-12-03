@@ -5,7 +5,8 @@ import { ValidatorPatterns } from "./validator-patterns";
 
 export class FormUtils {
 
-    static isValidField (form : FormGroup,  fieldName :  string) : boolean | null {
+    static isValidField (form : FormGroup,  fieldName :  string | undefined) : boolean | null {
+        if (!fieldName) return null;
         return (
             !! form.controls[fieldName].errors &&
             form.controls[fieldName].touched
@@ -13,6 +14,7 @@ export class FormUtils {
     }
 
     private static mapErrors( errors : ValidationErrors ) : ErrorMessage[] {
+        // FUNCION que recibe errores de cualquier tipo de form, como campos o a nivel de formGroup para validaciones incluidas en VALIDATORS del formgroup
         const errorKeys : ErrorMessage[] = [];
 
         let messageE = 'Error desconocido';
@@ -30,6 +32,8 @@ export class FormUtils {
                     break;
                 case 'min':  messageE = `El valor debe ser mayor a ${ errors[key]['min'] } `
                     break;
+                case 'passwordsNotEqual' : messageE = 'Las contraseñas no coinciden'
+                    break;
                 default : messageE = 'Error desconocido';messageE = 'Error desconocido'
                     break;
             }
@@ -41,8 +45,10 @@ export class FormUtils {
         return errorKeys;
     }
 
-    static getFieldError(form : FormGroup, fieldName: string ) : ErrorMessage[] | null {
-        const errors = form.controls[fieldName].errors ?? {};
+    static getFieldError(form : FormGroup, fieldName?: string ) : ErrorMessage[] | null {
+        let errors :  ValidationErrors;
+        if(fieldName)  errors = form.controls[fieldName].errors ?? {};
+        else errors = this.getFormError(form);
         return this.mapErrors(errors);
     }
 
@@ -64,6 +70,14 @@ export class FormUtils {
 
         return field1Value === field2Value ? null : { passwordsNotEqual : true };
         }
+    }
+
+    static getFormError(form : FormGroup) : ValidationErrors {
+        const errors = form.errors ?? {};
+        return errors;
+        //   {
+        //     "passwordsNotEqual": true
+        // }
     }
 
 }

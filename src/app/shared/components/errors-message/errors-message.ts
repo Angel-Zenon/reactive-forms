@@ -11,7 +11,7 @@ import { FormUtils } from '../../../utils/form-utils';
 })
 export class ErrorsMessage {
   formUtils = FormUtils;
-  field = input.required<string>();
+  field = input<string>();
   form = input.required<FormGroup>();
 
 
